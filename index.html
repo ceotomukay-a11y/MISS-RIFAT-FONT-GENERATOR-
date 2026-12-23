@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISS RIFAT FONT GENERATOR</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;
+ background:#070910;color:white;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;margin:15px 0 25px}
+header h1{
+ font-size:30px;margin:0;
+ background:linear-gradient(90deg,#00eaff,#ff00dc,#ffe600);
+ -webkit-background-clip:text;color:transparent;
+ font-weight:900;
+}
+header p{color:#ddd;font-size:13px;letter-spacing:2px}
+.creator{color:#ff4de1;font-size:12px}
+.panel{
+ background:#111522;padding:17px;
+ border-radius:15px;
+ border:1px solid #393b53;
+ margin-bottom:18px;
+}
+textarea{
+ width:100%;height:110px;
+ background:#080b14;color:white;
+ border:1px solid #00d9ff;
+ border-radius:10px;padding:14px;
+ font-size:17px;outline:none;resize:vertical;
+}
+.options{display:flex;gap:10px;margin:15px 0}
+.options button{
+ flex:1;padding:13px;border-radius:9px;
+ background:#20263a;color:white;
+ border:1px solid #666;cursor:pointer;
+}
+.options button.active{
+ background:#8c20d8;border-color:#ff39e9;
+}
+.mainbtn{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;color:white;
+ font-size:17px;font-weight:bold;
+ background:linear-gradient(90deg,#00baff,#a000ff,#ff168e);
+ cursor:pointer;
+}
+#results{display:grid;gap:13px}
+.fontbox{
+ padding:14px;border-radius:12px;
+ background:#101522;
+ border:1px solid var(--glow);
+ box-shadow:0 0 7px var(--glow),inset 0 0 7px #ffffff0a;
+ animation:glow 3s infinite alternate;
+ min-width:0;
+}
+@keyframes glow{
+ from{box-shadow:0 0 4px var(--glow)}
+ to{box-shadow:0 0 15px var(--glow)}
+}
+.fonthead{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;margin-bottom:12px;
+ color:var(--glow);font-size:12px;font-weight:bold;
+}
+.fonttext{
+ font-size:20px;overflow-wrap:anywhere;
+ padding:8px 0;min-height:38px;
+}
+.copy{
+ background:var(--glow);color:#080910;
+ border:0;border-radius:7px;
+ padding:8px 13px;font-weight:bold;
+ cursor:pointer;
+}
+.copy:active{transform:scale(.94)}
+#status{text-align:center;color:#00eaff;font-size:13px}
+footer{text-align:center;color:#aaa;font-size:12px;margin:25px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>MISS RIFAT</h1>
+ <h1>FONT GENERATOR</h1>
+ <p>200+ STYLISH FONTS</p>
+ <div class="creator">CREATE BY JOHANA CHOWDHURY</div>
+</header>
+
+<div class="panel">
+ <textarea id="userText" placeholder="এখানে তোমার লেখা টাইপ করো..."></textarea>
+
+ <div class="options">
+  <button id="bn" class="active" onclick="setLang('bn')">বাংলা</button>
+  <button id="en" onclick="setLang('en')">ENGLISH</button>
+ </div>
+
+ <button class="mainbtn" onclick="generate()">CONTINUE ✨</button>
+</div>
+
+<p id="status">তোমার লেখা দিয়ে ফন্ট তৈরি করো ❤️</p>
+<div id="results"></div>
+
+<footer>MISS RIFAT FONT GENERATOR © 2026</footer>
+
+<script>
+let language="bn";
+
+function setLang(lang){
+ language=lang;
+ document.getElementById("bn").classList.toggle("active",lang==="bn");
+ document.getElementById("en").classList.toggle("active",lang==="en");
+ document.getElementById("userText").placeholder=
+ lang==="bn"?"এখানে বাংলা লিখো...":"Type your English text here...";
+}
+
+const styles=[
+ ["𝐀","𝐚","𝐁","𝐛"],
+ ["𝑨","𝑎","𝑩","𝑏"],
+ ["𝑨","𝒂","𝑩","𝒃"],
+ ["𝒜","𝒶","ℬ","𝒷"],
+ ["𝓐","𝓪","𝓑","𝓫"],
+ ["𝔄","𝔞","𝔅","𝔟"],
+ ["𝕬","𝖆","𝕭","𝖇"],
+ ["𝔸","𝕒","𝔹","𝕓"],
+ ["𝖠","𝖺","𝖡","𝖻"],
+ ["𝗔","𝗮","𝗕","𝗯"],
+ ["𝘈","𝘢","𝘉","𝘣"],
+ ["𝘼","𝙖","𝘽","𝙗"],
+ ["𝙰","𝚊","𝙱","𝚋"],
+ ["Ａ","ａ","Ｂ","ｂ"],
+ ["Ⓐ","ⓐ","Ⓑ","ⓑ"],
+ ["🅰","🅰","🅱","🅱"]
+];
+
+function convert(text,index){
+ const map=styles[index % styles.length];
+ const upperStart=65,lowerStart=97;
+ const upperA=map[0].codePointAt(0);
+ const lowerA=map[1].codePointAt(0);
+
+ // Mathematical alphabets are not all continuous.
+ // Use explicit alphabet conversion where available.
+ const maps=[
+ "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙",
+ "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳",
+ "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁",
+ "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏",
+ "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩",
+ "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃",
+ "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ",
+ "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷",
+ "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅",
+ "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟",
+ "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ",
+ "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫",
+ "𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹",
+ "𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓",
+ "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭",
+ "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇",
+ "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡",
+ "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻",
+ "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉",
+ "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣"
+ ];
+
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+ const replacement=maps[index % maps.length]+maps[(index % maps.length)+1];
+ // Use paired uppercase/lowercase maps.
+ const pair=Math.floor(index/1)%10;
+ const upper=maps[(pair*2)%20];
+ const lower=maps[(pair*2+1)%20];
+ return [...text].map(ch=>{
+  let n=alphabet.indexOf(ch);
+  if(n>=0) return n<26?[...upper][n]:[...lower][n-26];
+  return ch;
+ }).join("");
+}
+
+const colors=[
+ "#00eaff","#ff36c7","#ffe600","#00ff83",
+ "#a855ff","#ff593d","#38a5ff","#ff8c00",
+ "#ff4f91","#b5ff00","#00ffd5","#bd72ff",
+ "#ff315a","#44ffcc","#f5a4ff","#a4b5ff",
+ "#ffcc33","#50e6ff","#ff70b5","#9cff44",
+ "#e0aaff","#ffffff"
+];
+
+function generate(){
+ const input=document.getElementById("userText").value.trim();
+ if(!input){
+  alert("আগে কিছু লেখা টাইপ করো!");
+  return;
+ }
+
+ const results=document.getElementById("results");
+ results.innerHTML="";
+ document.getElementById("status").textContent="তোমার ফন্ট তৈরি হচ্ছে...";
+
+ // 10 English character styles x 22 visual treatments = 220
+ // Bangla retains its original characters with visual treatments.
+ for(let i=0;i<220;i++){
+  const color=colors[i%colors.length];
+  const styleIndex=Math.floor(i/22);
+  const effect=i%22;
+
+  let output=language==="en"?convert(input,styleIndex):input;
+
+  const box=document.createElement("div");
+  box.className="fontbox";
+  box.style.setProperty("--glow",color);
+
+  const head=document.createElement("div");
+  head.className="fonthead";
+
+  const name=document.createElement("span");
+  name.textContent="MISS RIFAT FONT "+(i+1);
+
+  const copy=document.createElement("button");
+  copy.className="copy";
+  copy.textContent="COPY";
+
+  const preview=document.createElement("div");
+  preview.className="fonttext";
+  preview.textContent=output;
+
+  // Visual variations for both Bangla and English.
+  preview.style.fontWeight=effect%3===0?"900":effect%3===1?"bold":"normal";
+  preview.style.letterSpacing=(effect%5)+"px";
+  preview.style.textShadow=effect%4===0?"0 0 10px "+color:
+                           effect%4===1?"2px 2px 2px "+color:
+                           effect%4===2?"0 0 3px "+color:"none";
+  preview.style.color=effect%3===0?color:"#ffffff";
+  if(effect%6===0){
+   preview.style.background="linear-gradient(90deg,"+color+",#ffffff,"+color+")";
+   preview.style.webkitBackgroundClip="text";
+   preview.style.webkitTextFillColor="transparent";
+  }
+
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(output);
+    copy.textContent="COPIED ✓";
+    setTimeout(()=>copy.textContent="COPY",1300);
+   }catch(e){
+    const temp=document.createElement("textarea");
+    temp.value=output;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    temp.remove();
+    copy.textContent="COPIED ✓";
+    setTimeout(()=>copy.textContent="COPY",1300);
+   }
+  };
+
+  head.append(name,copy);
+  box.append(head,preview);
+  results.appendChild(box);
+ }
+
+ document.getElementById("status").textContent=
+ "SUCCESS! 220 FONT DESIGNS GENERATED ❤️";
+}
+</script>
+</body>
+</html>
